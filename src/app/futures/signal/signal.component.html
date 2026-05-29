@@ -1,0 +1,19 @@
+<h2>Signals</h2>
+<input
+  type="text"
+  [value]="title()"
+  (input)="onChangeTitle($event)"
+  placeholder="Type something..."
+  class="border p-2 rounded w-full"
+/>
+<!-- {{ title() }} -->
+<hr />
+<!-- @if (usersResource.isLoading()) {
+  <div>Loading...</div>
+} -->
+<h3>Users ({{ usersTotal() }})</h3>
+<ul>
+  @for (user of users(); track user.id) {
+    <li>{{ user.name }}</li>
+  }
+</ul>

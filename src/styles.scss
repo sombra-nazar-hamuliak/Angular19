@@ -1,1 +1,19 @@
 /* You can add global styles to this file, and also import other style files */
+@use "tailwindcss";
+
+@theme {
+  --color-primary: #f57f9b;
+  --color-primary-light: #ffd8e7;
+  --color-primary-dark: #cc4b6f;
+
+  --color-brand-50: #fff0f4;
+  --color-brand-100: #ffd8e7;
+  --color-brand-200: #ffbfdb;
+  --color-brand-300: #ffa6cf;
+  --color-brand-400: #ff8cc3;
+  --color-brand-500: #ff73b8;
+  --color-brand-600: #f1599e;
+  --color-brand-700: #d44485;
+  --color-brand-800: #ad3570;
+  --color-brand-900: #842859;
+}

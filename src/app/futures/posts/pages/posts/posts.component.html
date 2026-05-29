@@ -1,0 +1,31 @@
+<div>
+  <form [formGroup]="postForm" (ngSubmit)="onSubmit()">
+    <input
+      type="text"
+      formControlName="title"
+      placeholder="Add..."
+      class="border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+    />
+  </form>
+
+  @if (postStore.isLoading()) {
+    <div>Loading...</div>
+  }
+
+  @if (postStore.error()) {
+    <div>Error: {{ postStore.error() }}</div>
+  }
+
+  <div class="text-lg font-bold">Posts: {{ postStore.postCount() }}</div>
+  @for (post of postStore.posts(); track post.id) {
+    <div class="flex items-center gap-2">
+      {{ post.title }}
+      <button
+        (click)="deletePost(post.id)"
+        class="text-red-500 hover:text-red-700 cursor-pointer"
+      >
+        x
+      </button>
+    </div>
+  }
+</div>
