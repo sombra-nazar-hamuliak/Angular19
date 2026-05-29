@@ -1,0 +1,22 @@
+<li [class.editing]="isEditMode()" [class.completed]="todo().completed">
+  <div class="view">
+    <input
+      class="toggle"
+      type="checkbox"
+      [checked]="todo().completed"
+      (change)="changeTodoStatus()"
+    />
+    <label (dblclick)="changeToEditMode()">{{ todo().title }}</label>
+    <button class="destroy" (click)="removeEntity()"></button>
+  </div>
+  @if (isEditMode()) {
+    <input
+      #editInput
+      type="text"
+      class="edit"
+      [formControl]="textControl"
+      [value]="todo().title"
+      (keyup.enter)="changeTodoTitle()"
+    />
+  }
+</li>

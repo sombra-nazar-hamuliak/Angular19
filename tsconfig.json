@@ -20,6 +20,7 @@
     "module": "ES2022",
     "paths": {
       "@models/*": ["src/app/models/*"],
+      "@services/*": ["src/app/services/*"],
       "@stores/*": ["src/app/stores/*"],
       "@core/*": ["src/app/core/*"],
       "@shared/*": ["src/app/shared/*"],

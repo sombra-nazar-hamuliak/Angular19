@@ -1,0 +1,11 @@
+<header class="header">
+  <h1>todos</h1>
+  <input
+    type="text"
+    placeholder="What needs to be done?"
+    class="new-todo"
+    autoFocus
+    [formControl]="textControl"
+    (keydown.enter)="addTodo($event)"
+  />
+</header>

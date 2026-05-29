@@ -1,0 +1,22 @@
+<section class="main">
+  @if (todoCount()) {
+    <input
+      id="toggle-all"
+      type="checkbox"
+      class="toggle-all"
+      [checked]="isAllTodosCompleted()"
+      (change)="toggleAllTodos($event)"
+    />
+    <label for="toggle-all">Mark all as completed</label>
+  }
+  <ul class="todo-list">
+    @for (item of visibleTodos(); track item.id) {
+      <app-todo-item
+        [todo]="item"
+        (updateTodo)="updateTodo($event)"
+        (removeTodo)="removeTodo($event)"
+        (toggleTodo)="toggleTodo($event)"
+      ></app-todo-item>
+    }
+  </ul>
+</section>
